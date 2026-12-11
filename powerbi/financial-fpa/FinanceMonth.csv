@@ -1,0 +1,3 @@
+Month,BusinessUnit,Revenue,BudgetRevenue,ForecastRevenue,CostOfRevenue,OperatingExpense,BudgetOperatingExpense,OperatingCashFlow,CapitalPurchases
+2026-01,East,1000,900,1050,600,250,270,160,60
+2026-01,West,500,600,450,250,150,140,90,40

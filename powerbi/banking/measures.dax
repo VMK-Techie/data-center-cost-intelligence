@@ -1,0 +1,38 @@
+DEFINE
+    MEASURE 'BankDay'[Net interest income] =
+        SUM ( 'BankDay'[InterestIncome] ) - SUM ( 'BankDay'[InterestExpense] )
+
+    MEASURE 'BankDay'[Net interest margin] =
+        DIVIDE ( 365 * (SUM ( 'BankDay'[InterestIncome] ) - SUM ( 'BankDay'[InterestExpense] )), SUM ( 'BankDay'[EarningAssets] ) )
+
+    MEASURE 'BankDay'[Earning asset yield] =
+        DIVIDE ( 365 * SUM ( 'BankDay'[InterestIncome] ), SUM ( 'BankDay'[EarningAssets] ) )
+
+    MEASURE 'BankDay'[Interest expense to earning assets] =
+        DIVIDE ( 365 * SUM ( 'BankDay'[InterestExpense] ), SUM ( 'BankDay'[EarningAssets] ) )
+
+    MEASURE 'BankDay'[Loan to deposit ratio] =
+        VAR LastDay = MAX ( 'BankDay'[Date] )
+        RETURN CALCULATE ( DIVIDE ( SUM ( 'BankDay'[Loans] ), SUM ( 'BankDay'[Deposits] ) ), 'BankDay'[Date] = LastDay )
+
+    MEASURE 'BankDay'[90 plus days past due loan share] =
+        VAR LastDay = MAX ( 'BankDay'[Date] )
+        RETURN CALCULATE ( DIVIDE ( SUM ( 'BankDay'[PastDue90PlusLoans] ), SUM ( 'BankDay'[Loans] ) ), 'BankDay'[Date] = LastDay )
+
+    MEASURE 'BankDay'[Net charge offs] =
+        SUM ( 'BankDay'[ChargeOffs] ) - SUM ( 'BankDay'[Recoveries] )
+
+    MEASURE 'BankDay'[Net charge off rate] =
+        DIVIDE ( 365 * (SUM ( 'BankDay'[ChargeOffs] ) - SUM ( 'BankDay'[Recoveries] )), SUM ( 'BankDay'[Loans] ) )
+
+EVALUATE
+    ROW (
+        "Net interest income", [Net interest income],
+        "Net interest margin", [Net interest margin],
+        "Earning asset yield", [Earning asset yield],
+        "Interest expense to earning assets", [Interest expense to earning assets],
+        "Loan to deposit ratio", [Loan to deposit ratio],
+        "90 plus days past due loan share", [90 plus days past due loan share],
+        "Net charge offs", [Net charge offs],
+        "Net charge off rate", [Net charge off rate]
+    )

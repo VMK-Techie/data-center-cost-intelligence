@@ -1,0 +1,36 @@
+DEFINE
+    MEASURE 'ABAWeek'[Service hours delivered] =
+        SUM ( 'ABAWeek'[DeliveredHours] )
+
+    MEASURE 'ABAWeek'[Authorization utilization] =
+        DIVIDE ( SUM ( 'ABAWeek'[DeliveredHours] ), SUM ( 'ABAWeek'[AllocatedAuthorizedHours] ) )
+
+    MEASURE 'ABAWeek'[Schedule fulfillment] =
+        DIVIDE ( SUM ( 'ABAWeek'[DeliveredHours] ), SUM ( 'ABAWeek'[ScheduledHours] ) )
+
+    MEASURE 'ABAWeek'[Family cancellation share] =
+        DIVIDE ( SUM ( 'ABAWeek'[FamilyCancelledHours] ), SUM ( 'ABAWeek'[ScheduledHours] ) )
+
+    MEASURE 'ABAWeek'[Provider cancellation share] =
+        DIVIDE ( SUM ( 'ABAWeek'[ProviderCancelledHours] ), SUM ( 'ABAWeek'[ScheduledHours] ) )
+
+    MEASURE 'ABAWeek'[No show share] =
+        DIVIDE ( SUM ( 'ABAWeek'[NoShowHours] ), SUM ( 'ABAWeek'[ScheduledHours] ) )
+
+    MEASURE 'ABAWeek'[Mean days to first service] =
+        DIVIDE ( SUM ( 'ABAWeek'[TotalWaitDays] ), SUM ( 'ABAWeek'[NewStarts] ) )
+
+    MEASURE 'ABAWeek'[Reviewed goals meeting criterion] =
+        DIVIDE ( SUM ( 'ABAWeek'[GoalsMeetingCriterion] ), SUM ( 'ABAWeek'[GoalsReviewed] ) )
+
+EVALUATE
+    ROW (
+        "Service hours delivered", [Service hours delivered],
+        "Authorization utilization", [Authorization utilization],
+        "Schedule fulfillment", [Schedule fulfillment],
+        "Family cancellation share", [Family cancellation share],
+        "Provider cancellation share", [Provider cancellation share],
+        "No show share", [No show share],
+        "Mean days to first service", [Mean days to first service],
+        "Reviewed goals meeting criterion", [Reviewed goals meeting criterion]
+    )

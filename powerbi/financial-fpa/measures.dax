@@ -1,0 +1,36 @@
+DEFINE
+    MEASURE 'FinanceMonth'[Revenue variance] =
+        SUM ( 'FinanceMonth'[Revenue] ) - SUM ( 'FinanceMonth'[BudgetRevenue] )
+
+    MEASURE 'FinanceMonth'[Revenue variance pct] =
+        DIVIDE ( (SUM ( 'FinanceMonth'[Revenue] ) - SUM ( 'FinanceMonth'[BudgetRevenue] )), SUM ( 'FinanceMonth'[BudgetRevenue] ) )
+
+    MEASURE 'FinanceMonth'[Operating expense savings] =
+        SUM ( 'FinanceMonth'[BudgetOperatingExpense] ) - SUM ( 'FinanceMonth'[OperatingExpense] )
+
+    MEASURE 'FinanceMonth'[Gross margin] =
+        DIVIDE ( (SUM ( 'FinanceMonth'[Revenue] ) - SUM ( 'FinanceMonth'[CostOfRevenue] )), SUM ( 'FinanceMonth'[Revenue] ) )
+
+    MEASURE 'FinanceMonth'[Operating income] =
+        SUM ( 'FinanceMonth'[Revenue] ) - SUM ( 'FinanceMonth'[CostOfRevenue] ) - SUM ( 'FinanceMonth'[OperatingExpense] )
+
+    MEASURE 'FinanceMonth'[Operating margin] =
+        DIVIDE ( (SUM ( 'FinanceMonth'[Revenue] ) - SUM ( 'FinanceMonth'[CostOfRevenue] ) - SUM ( 'FinanceMonth'[OperatingExpense] )), SUM ( 'FinanceMonth'[Revenue] ) )
+
+    MEASURE 'FinanceMonth'[Free cash flow] =
+        SUM ( 'FinanceMonth'[OperatingCashFlow] ) - SUM ( 'FinanceMonth'[CapitalPurchases] )
+
+    MEASURE 'FinanceMonth'[Revenue forecast WAPE] =
+        DIVIDE ( SUMX ( 'FinanceMonth', ABS ( 'FinanceMonth'[Revenue] - 'FinanceMonth'[ForecastRevenue] ) ), SUMX ( 'FinanceMonth', ABS ( 'FinanceMonth'[Revenue] ) ) )
+
+EVALUATE
+    ROW (
+        "Revenue variance", [Revenue variance],
+        "Revenue variance pct", [Revenue variance pct],
+        "Operating expense savings", [Operating expense savings],
+        "Gross margin", [Gross margin],
+        "Operating income", [Operating income],
+        "Operating margin", [Operating margin],
+        "Free cash flow", [Free cash flow],
+        "Revenue forecast WAPE", [Revenue forecast WAPE]
+    )

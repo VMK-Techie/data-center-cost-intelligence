@@ -1,0 +1,36 @@
+DEFINE
+    MEASURE 'InsuranceMonth'[Net earned premium] =
+        SUM ( 'InsuranceMonth'[EarnedPremium] )
+
+    MEASURE 'InsuranceMonth'[Loss and LAE ratio] =
+        DIVIDE ( (SUM ( 'InsuranceMonth'[IncurredLoss] ) + SUM ( 'InsuranceMonth'[LossAdjustmentExpense] )), SUM ( 'InsuranceMonth'[EarnedPremium] ) )
+
+    MEASURE 'InsuranceMonth'[Underwriting expense ratio] =
+        DIVIDE ( SUM ( 'InsuranceMonth'[UnderwritingExpense] ), SUM ( 'InsuranceMonth'[WrittenPremium] ) )
+
+    MEASURE 'InsuranceMonth'[Combined ratio] =
+        IF ( NOT ISBLANK ( [Loss and LAE ratio] ) && NOT ISBLANK ( [Underwriting expense ratio] ), [Loss and LAE ratio] + [Underwriting expense ratio] )
+
+    MEASURE 'InsuranceMonth'[Underwriting result] =
+        SUM ( 'InsuranceMonth'[EarnedPremium] ) - SUM ( 'InsuranceMonth'[IncurredLoss] ) - SUM ( 'InsuranceMonth'[LossAdjustmentExpense] ) - SUM ( 'InsuranceMonth'[UnderwritingExpense] )
+
+    MEASURE 'InsuranceMonth'[Claim frequency per 100 policy years] =
+        DIVIDE ( 100 * SUM ( 'InsuranceMonth'[ReportedClaims] ), SUM ( 'InsuranceMonth'[EarnedExposureYears] ) )
+
+    MEASURE 'InsuranceMonth'[Renewal retention] =
+        DIVIDE ( SUM ( 'InsuranceMonth'[Renewals] ), SUM ( 'InsuranceMonth'[EligibleExpirations] ) )
+
+    MEASURE 'InsuranceMonth'[Nonrenewed eligible policies] =
+        SUM ( 'InsuranceMonth'[EligibleExpirations] ) - SUM ( 'InsuranceMonth'[Renewals] )
+
+EVALUATE
+    ROW (
+        "Net earned premium", [Net earned premium],
+        "Loss and LAE ratio", [Loss and LAE ratio],
+        "Underwriting expense ratio", [Underwriting expense ratio],
+        "Combined ratio", [Combined ratio],
+        "Underwriting result", [Underwriting result],
+        "Claim frequency per 100 policy years", [Claim frequency per 100 policy years],
+        "Renewal retention", [Renewal retention],
+        "Nonrenewed eligible policies", [Nonrenewed eligible policies]
+    )

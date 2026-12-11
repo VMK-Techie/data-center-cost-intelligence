@@ -1,0 +1,3 @@
+Date,Branch,InterestIncome,InterestExpense,EarningAssets,Loans,Deposits,PastDue90PlusLoans,ChargeOffs,Recoveries
+2026-01-01,Central,120,40,365000,300000,400000,9000,18,3
+2026-01-02,Central,140,40,365000,320000,400000,8000,22,2
